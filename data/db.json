@@ -1,0 +1,23 @@
+{
+  "books": [
+    {
+      "id": 1,
+      "title": "Alice",
+      "releaseYear": "alice@example.com",
+      "genre": "action",
+      "author": [1]
+    }
+  ],
+  "author": [
+    {
+      "id": 1,
+      "name": "J.K. Rowling",
+      "age": "54"
+    },
+    {
+      "id": 2,
+      "name": "H.C. Andersen",
+      "age": "82"
+    }
+  ]
+}
