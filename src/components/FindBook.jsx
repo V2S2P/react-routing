@@ -1,13 +1,12 @@
 import { useState } from "react";
-import bookFacade from "../facade/BookFacade";
+import bookApiFacade from "../facade/BookApiFacade";
 
 export default function FindBook() {
   const [id, setId] = useState("");
   const [book, setBook] = useState(null);
 
   const search = () => {
-    const result = bookFacade.findBook(id);
-    setBook(result || null);
+    bookApiFacade.getBookById(id,setBook);
   };
 
   return (
@@ -22,15 +21,13 @@ export default function FindBook() {
 
       <button onClick={search}>Search</button>
 
-      {book ? (
+      {book && (
         <>
           <h3>Book Found:</h3>
           <p><b>ID:</b> {book.id}</p>
           <p><b>Title:</b> {book.title}</p>
           <p><b>Info:</b> {book.info}</p>
         </>
-      ) : id && (
-        <p>No book found</p>
       )}
     </>
   );

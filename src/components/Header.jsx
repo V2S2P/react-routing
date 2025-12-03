@@ -6,6 +6,7 @@ export default function Header() {
       <li><NavLink to="/books">Books</NavLink></li>
       <li><NavLink to="/add-book">Add Book</NavLink></li>
       <li><NavLink to="/find-book">Find Book</NavLink></li>
+      <li><NavLink to="/authors">Authors</NavLink></li>
     </ul>
   );
 }

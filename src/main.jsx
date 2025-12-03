@@ -8,6 +8,8 @@ import AddBook from "./components/AddBooks";
 import FindBook from "./components/FindBook";
 import BookDetails from "./components/BookDetails";
 import NoMatch from "./components/NoMatch";
+import Authors from "./components/Authors"
+import AuthorDetails from "./components/AuthorDetails";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <BrowserRouter>
@@ -23,6 +25,9 @@ ReactDOM.createRoot(document.getElementById("root")).render(
 
         <Route path="add-book" element={<AddBook />} />
         <Route path="find-book" element={<FindBook />} />
+
+        <Route path="authors" element={<Authors />} />
+        <Route path="authors/:id" element={<AuthorDetails />} />
 
         {/* Wildcard / 404 */}
         <Route path="*" element={<NoMatch />} />

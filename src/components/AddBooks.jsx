@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import bookFacade from "../facade/BookFacade";
+import bookApiFacade from "../facade/BookApiFacade";
 
 export default function AddBook() {
   const navigate = useNavigate();
@@ -13,8 +13,7 @@ export default function AddBook() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    bookFacade.addBook(book);
-    navigate("/books");
+    bookApiFacade.addBook(book, () => navigate("/books"));
   };
 
   return (

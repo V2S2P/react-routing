@@ -1,10 +1,15 @@
 import { useOutletContext } from "react-router-dom";
 import { NavLink } from "react-router-dom";
-import bookFacade from "../facade/BookFacade";
+import bookApiFacade from "../facade/BookApiFacade";
+import { useEffect, useState } from "react";
 
 export default function Books() {
   const { appMessage } = useOutletContext();
-  const books = bookFacade.getBooks();
+  const [books, setBooks] = useState([]);
+
+  useEffect(() => {
+    bookApiFacade.getBooks(setBooks);
+  },[]);
 
   return (
     <>
